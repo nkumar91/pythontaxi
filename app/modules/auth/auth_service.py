@@ -9,10 +9,6 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.shared.utils.utils import hash_password,verify_password
 from app.shared.utils.logger import logger
 
-
-
-
-
 async def login_service(db:Session,login_details:UserLogin):
      user_exists = await db.scalar(
           select(User).where(User.email == login_details.email)
@@ -42,6 +38,9 @@ async def login_service(db:Session,login_details:UserLogin):
      )
      refresh_token = await generate_token(refresh_payload)
      return access_token, refresh_token,user_exists
+
+
+
 
 async def signup_service(db:Session,user_details:UserCreate):
     # Simulate some async operation, e.g., database query or external API call
