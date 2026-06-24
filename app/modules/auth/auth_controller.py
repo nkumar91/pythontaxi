@@ -54,3 +54,29 @@ async def signup(
                 data=UserResponse.model_validate(userInfo).model_dump()
             ).model_dump(exclude_none=True)
         )
+
+
+# @auth.post("/refresh-token")
+# @limiter.limit("10/minute")
+# async def refresh_token(
+#     request:Request,
+#     db:AsyncSession=Depends(get_db)
+# ):
+#     refresh_token = request.headers.get("Authorization")
+#     if not refresh_token:
+#         return JSONResponse(
+#             status_code=401,
+#             content=ApiResponse(
+#                 success=False,
+#                 message="Refresh token is missing"
+#             ).model_dump(exclude_none=True)
+#         )
+#     new_access_token = await login_service.refresh_access_token(db=db,refresh_token=refresh_token)
+#     return JSONResponse(
+#         status_code=200,
+#         content=ApiResponse(
+#             success=True,
+#             message="Access token refreshed successfully",
+#             access_token=new_access_token
+#         ).model_dump(exclude_none=True)
+#     )
