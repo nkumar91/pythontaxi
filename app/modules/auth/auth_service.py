@@ -3,7 +3,7 @@ from app.shared.utils.response import TokenPayload
 from sqlalchemy.ext.asyncio import AsyncSession as Session
 from app.modules.auth.auth_schema import UserCreate,UserLogin
 from app.modules.auth.auth_model import User
-from sqlalchemy import select
+from sqlalchemy import select, update
 from fastapi import HTTPException,status
 from sqlalchemy.exc import SQLAlchemyError
 from app.shared.utils.utils import hash_password,verify_password
@@ -37,6 +37,9 @@ async def login_service(db:Session,login_details:UserLogin):
           minutes=60*24*7
      )
      refresh_token = await generate_token(refresh_payload)
+     user_exists.remember_token = refresh_token
+     await db.commit()
+     await db.refresh(user_exists)
      return access_token, refresh_token,user_exists
 
 

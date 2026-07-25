@@ -1,10 +1,10 @@
 from fastapi import FastAPI
-from app.modules.api import router as main_router
+from app.routes.api import router as main_router
 from app.config.db import Base, check_db_connection, engine
 from app.shared.middleware.rate_limit import _rate_limit_exceeded_handle
 
 app = FastAPI(
-    title="Namo Taxi API",
+    title="Rooms In Delhi",
     swagger_ui_parameters={"defaultModelsExpandDepth": -1},
     # docs_url=None, # this code is diabled in production
     # redoc_url=None, # this code is disabled in production
